@@ -101,6 +101,13 @@ figcaption { margin-top: .7rem; font-size: 1rem; line-height: 1.4; }
 
 /* Text sections ------------------------------------------------------- */
 .plain { padding: clamp(5rem, 9vw, 9rem) var(--edge); }
+.built { background: #e3ae6c; }
+.built .first { display: grid; grid-template-columns: 1fr minmax(0, 27rem); gap: clamp(2rem, 5vw, 5.5rem); align-items: end; }
+.built .first h2 { font-size: clamp(3rem, 9vw, 9rem); }
+.built .first p { max-width: 34rem; margin-top: 1.8rem; font-size: 1.25rem; text-wrap: pretty; }
+.built img { display: block; width: 100%; height: auto; }
+.built .row { display: flex; gap: 1.5rem; margin-top: 2.5rem; }
+.built .row figure { flex: calc(var(--r)) 1 0; min-width: 0; }
 .earlier { background: #93cfb0; }
 .works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.8rem clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2.5rem, 5vw, 5rem); }
 .works p { margin-top: .5rem; max-width: 24rem; }
@@ -146,6 +153,9 @@ figcaption { margin-top: .7rem; font-size: 1rem; line-height: 1.4; }
   .mine .split { margin-top: 1rem; }
   .facts, .works { grid-template-columns: 1fr 1fr; justify-content: stretch; }
   .works { grid-template-columns: 1fr; gap: 1.8rem; }
+  .built .first { grid-template-columns: minmax(0, 1fr); }
+  .built .row { flex-direction: column; gap: 2rem; margin-top: 2rem; }
+  .built .row figure { flex: none; }
   .farm > figure:not(.inset), .farm .inset { width: 100%; }
   .farm .inset { margin-top: 1.5rem; }
 }
