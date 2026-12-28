@@ -1,4 +1,4 @@
-// Everything on the page except the drone: motion switch, bar, project videos, the turning hand.
+// Everything on the page except the live cave: motion switch, menu, project videos, the turning hand.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const button = document.querySelector('#motion'), listeners = [];
 export const motion = { on: !reduced.matches };
@@ -12,16 +12,20 @@ function setMotion(on) {
 button.addEventListener('click', () => setMotion(!motion.on));
 reduced.addEventListener('change', e => setMotion(!e.matches));
 
-/* Bar: takes the colours of the screen behind it, so text never slides under it */
-const bar = document.querySelector('.bar'), screens = [...document.querySelectorAll('[data-bar]')];
-function updateBar() {
-  const now = screens.findLast(s => { const r = s.getBoundingClientRect(); return r.top <= 40 && r.bottom > 40; }) || screens[0];
-  bar.classList.toggle('on-dark', now.dataset.bar === 'dark');
-  bar.classList.toggle('past-hero', now !== screens[0]);
-  bar.style.backgroundColor = getComputedStyle(now).backgroundColor;
+/* Menu: marks the section on screen; opens and closes on a phone ------- */
+const menu = document.querySelector('#menu'), rail = document.querySelector('.rail');
+const links = [...document.querySelectorAll('.rail nav a')], targets = links.map(a => document.querySelector(a.hash));
+function open(on) { menu.setAttribute('aria-expanded', on); menu.textContent = on ? 'Close' : 'Menu'; rail.classList.toggle('open', on); }
+menu.addEventListener('click', () => open(menu.getAttribute('aria-expanded') !== 'true'));
+rail.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('open')) { open(false); menu.focus(); } });
+function mark() {
+  const k = Math.max(0, targets.findLastIndex(s => s.getBoundingClientRect().top <= innerHeight*.45));
+  rail.classList.toggle('past-name', scrollY > innerHeight*.2);
+  links.forEach((a, j) => j === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
 }
-addEventListener('scroll', updateBar, { passive: true });
-updateBar();
+addEventListener('scroll', mark, { passive: true });
+mark();
 
 /* Project videos play only while they are on screen ------------------- */
 const videos = new Set();

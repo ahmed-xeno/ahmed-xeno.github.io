@@ -153,14 +153,6 @@ export const rotors = [1, 3, 5, 7].map((k, j) => ({
   at: [ARM*Math.cos(k*Math.PI/4), .3, ARM*Math.sin(k*Math.PI/4)], spin: j % 2 ? 1 : -1,
 }));
 
-// Labels. `cover` parts move with the cover; `inside` parts can only be seen when it is off.
-export const parts = [
-  { at: [[0, .5, -.1]], cover: true, name: 'Lidar', text: 'Maps the space and finds the position without GPS' },
-  { at: [[0, -.03, .95]], name: 'Camera', text: 'Lets the AI detect and segment what is ahead' },
-  { at: [[0, .06, .05]], inside: true, name: 'Flight computer', text: 'Plans the route and runs the flight code' },
-  { at: rotors.map(r => [r.at[0], .2, r.at[2]]), name: 'Rotor', text: 'Four of them, each inside a guard ring' },
-];
-
 export function buildCover() {
   const b = new Batch();
   b.add(roundedBox(1.12, .44, 1.5, .19, 6), T(0,0,0), M.shell);
