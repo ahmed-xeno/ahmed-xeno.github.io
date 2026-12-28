@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ahmed Kamran, R&amp;D engineer in AI and robotics</title>
+  <meta name="description" content="Ahmed Kamran is an R&amp;D engineer in AI and robotics. He builds drones that fly without GPS, AI that reads X-ray images, and the simulators to test them in.">
+  <meta name="theme-color" content="#bdd1e2">
+  <meta property="og:title" content="Ahmed Kamran, R&amp;D engineer in AI and robotics">
+  <meta property="og:description" content="Drones that fly without GPS, AI that reads X-ray images, and the simulators to test them in.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ahmed-xeno.github.io/">
+  <meta property="og:image" content="https://ahmed-xeno.github.io/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+
+  <header class="bar">
+    <a class="brand" href="#top">Ahmed Kamran</a>
+    <nav aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <button type="button" id="motion">Pause motion</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- The drone flies through these screens.
+         data-pose: how it stands (js/main.js). data-bg: the screen's colour. -->
+    <div class="journey">
+      <div class="track"><div class="stage-wrap">
+        <div class="slot slot-hero"></div>
+        <div class="slot slot-side"></div>
+        <canvas class="stage" role="img" aria-label="A white and yellow four-rotor drone with guard rings, a lidar on top and a camera in front."></canvas>
+        <p class="part" aria-hidden="true"><strong></strong> <span></span></p>
+      </div></div>
+
+      <section class="hero" id="top" data-pose="front" data-bg="#bdd1e2" data-bar="light">
+        <h1 class="name"><span>Ahmed </span><span>Kamran</span></h1>
+        <div class="intro">
+          <p class="role">R&amp;D engineer in AI and robotics</p>
+          <p>I build drones that fly without GPS, AI that reads <span class="nb">X-ray</span> images, and the simulators to test them in.</p>
+        </div>
+      </section>
+
+      <section class="area" id="navigation" data-pose="lidar" data-bg="#ffc21a" data-bar="light">
+        <h2>Robots that find their own way</h2>
+        <p>Lidar mapping, path planning and flight control for mines, tunnels and warehouses, where GPS doesn’t reach.</p>
+      </section>
+
+      <section class="area" id="vision" data-pose="camera" data-bg="#e3ecf3" data-bar="light">
+        <h2>AI that sees</h2>
+        <p>Deep learning for detection, segmentation and classification, on aerial, medical and <span class="nb">X-ray</span> images.</p>
+      </section>
+
+      <section class="area" id="simulation" data-pose="open" data-bg="#93cfb0" data-bar="light">
+        <h2>Simulation before hardware</h2>
+        <p>I test whole systems in NVIDIA Isaac Sim, with ROS&nbsp;2 and the real PX4 flight code, before anything is built.</p>
+      </section>
+    </div>
+
+    <article class="project mine" id="work" data-bar="dark">
+      <div class="wide" data-bar="dark"><video src="media/mine.mp4" poster="media/mine.jpg" muted loop playsinline preload="none" aria-label="Simulation: a caged drone with red and white lights flies through a dark mine tunnel."></video></div>
+      <div class="over">
+        <h2>A drone for places with no light and no GPS</h2>
+      </div>
+      <div class="split">
+        <div class="text">
+          <p>This caged 2.1&nbsp;kg quadcopter inspects a mine on its own. Lidar tells it where it is and what’s in the way, and it plans its own path around pipes and loose rock.</p>
+          <p>It’s a prototype that has flown only in simulation so far, on the real PX4 flight code.</p>
+          <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7542689950904008704/">Read the post about the mine drone</a></p>
+        </div>
+        <figure><video src="media/mine-map.mp4" poster="media/mine-map.jpg" muted loop playsinline preload="none" aria-label="The ground station: a green 3D map of the tunnel grows as the drone flies."></video><figcaption>The map it builds with lidar while it flies</figcaption></figure>
+      </div>
+      <dl class="facts">
+        <div><dt>Inspection points reached</dt><dd>11 of 11</dd></div>
+        <div><dt>Distance, in under 4 minutes</dt><dd>206 m</dd></div>
+        <div><dt>Contacts with the rock</dt><dd>0</dd></div>
+        <div><dt>Average position error</dt><dd>3 cm</dd></div>
+      </dl>
+    </article>
+
+    <article class="project gps" id="gps" data-bar="light">
+      <div class="split">
+        <figure class="big"><video src="media/gps.mp4" poster="media/gps.jpg" muted loop playsinline preload="none" aria-label="Simulation: the caged drone flies through a gate and between brick walls."></video></figure>
+        <div class="text">
+          <h2>GPS off, mission on</h2>
+          <p>In the middle of a simulated flight between pillars, a gate and walls, I switch the GPS off. The drone carries on for 2&nbsp;minutes 20&nbsp;seconds with only lidar and its motion sensors, about 20&nbsp;cm off its true position.</p>
+        </div>
+      </div>
+      <div class="split flip">
+        <div class="text">
+          <h3>Kestrel, the ground station I built for it</h3>
+          <p>It runs in the browser. You click waypoints onto a live 3D map, press start, and follow the flight from there.</p>
+          <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7539834044675624960/">Read the post about flying without GPS</a></p>
+        </div>
+        <figure class="station"><video src="media/gps-map.mp4" poster="media/gps-map.jpg" muted loop playsinline preload="none" aria-label="The Kestrel ground station: a live 3D lidar map, the drone’s camera, a plan view and flight data."></video></figure>
+      </div>
+    </article>
+
+    <article class="project farm" id="furrow" data-bar="dark">
+      <div class="split top">
+        <h2>Furrow, a farm that waters itself</h2>
+        <div class="text">
+          <p>Four solar ground robots probe the soil and a scout drone measures it from the air. Where both agree it’s dry, a spray drone waters just enough, refills and lands on its own.</p>
+          <p>The whole farm runs in simulation, from one ground station.</p>
+          <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536209123772796928/">Read the post about Furrow</a></p>
+        </div>
+      </div>
+      <figure><video src="media/farm.mp4" poster="media/farm.jpg" muted loop playsinline preload="none" aria-label="Simulation: a spray drone waters rows of citrus trees."></video></figure>
+      <figure class="inset"><video src="media/farm-map.mp4" poster="media/farm-map.jpg" muted loop playsinline preload="none" aria-label="The farm map: four fields, with dry areas in red and the drone’s passes drawn over them."></video><figcaption>Red is dry. The white lines are the drone’s next passes.</figcaption></figure>
+    </article>
+
+    <article class="project ct" id="ct" data-bar="light">
+      <div class="split">
+        <div class="text">
+          <h2>A CT scanner made of code</h2>
+          <p>No machine scanned this robot hand. I built a digital twin of an industrial CT scanner that computes each picture on the graphics card, with the tube’s spectrum, scatter and detector noise.</p>
+          <p>From 1,080 of these pictures it rebuilds the part in 3D. Its absorption values match the NIST tables to within 0.1&nbsp;%.</p>
+          <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7541563687564632066/">Read the post about the CT scanner</a></p>
+        </div>
+        <figure class="turn">
+          <canvas class="hand" width="560" height="660" tabindex="0" role="slider" aria-label="Turn the robot hand" aria-valuemin="0" aria-valuemax="352" aria-valuenow="0"></canvas>
+          <figcaption>Drag the hand to turn it. Hand design: <a href="https://github.com/pollen-robotics/AmazingHand">Pollen Robotics</a> (CC&nbsp;BY&nbsp;4.0), with motor insides and a crack added.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <section class="plain earlier" id="earlier" data-bar="light">
+      <h2>Earlier work</h2>
+      <ul class="works">
+        <li><h3>Wheelchair steered by eyes and gestures</h3><p>Built at Xeno Robotics with Abdul Moiz, next to an affordable electric wheelchair.</p></li>
+        <li><h3>Drone for precision agriculture</h3><p>An autonomous aircraft developed at university from 2019 to 2020.</p></li>
+        <li><h3>Object detection from the air</h3><p>Finding objects in drone images, later live on a GoPro feed with YOLOv8.</p></li>
+        <li><h3>Lung disease in X-ray images</h3><p>A classifier for chest X-rays, built with TensorFlow.</p></li>
+        <li><h3>Ten skin diseases</h3><p>An image classifier based on ResNet50.</p></li>
+        <li><h3>Ball-potting robot</h3><p>Follows a line and pots balls with its own mechanism. A university project.</p></li>
+      </ul>
+    </section>
+
+    <section class="plain experience" id="experience" data-bar="light">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li><p class="when">2023 to now</p><div><h3>XRAY-LAB</h3><p>Joined as AI robotics engineer, now CTO. Germany.</p></div></li>
+        <li><p class="when">2023 to now</p><div><h3>xis.ai</h3><p>Joined as CTO, now COO. Germany.</p></div></li>
+        <li><p class="when">2023</p><div><h3>DeepLearning.AI</h3><p>Course tester and mentor.</p></div></li>
+        <li><p class="when">2019 to 2022</p><div><h3>Xeno Robotics</h3><p>My own startup in Peshawar, Pakistan. We built autonomous aerial and ground vehicles and customised wheelchairs, and spent 2020 to 2021 in the National Incubation Center.</p></div></li>
+        <li><p class="when">2016 to 2020</p><div><h3>UET Peshawar</h3><p>Bachelor’s degree in mechatronics, robotics and automation engineering.</p></div></li>
+      </ol>
+
+      <div class="columns">
+        <div>
+          <h3>What I work with</h3>
+          <dl class="tools">
+            <div><dt>Robotics</dt><dd>ROS&nbsp;2, PX4, lidar odometry, path planning, model predictive control</dd></div>
+            <div><dt>AI</dt><dd>TensorFlow, Detectron2, YOLOv8, NVIDIA Jetson</dd></div>
+            <div><dt>Simulation</dt><dd>NVIDIA Isaac Sim, CUDA, OptiX</dd></div>
+            <div><dt>Hardware</dt><dd>CAD, drones, wheelchairs, ground robots</dd></div>
+            <div><dt>Languages</dt><dd>English (fluent), Urdu (native), Pashto (basic)</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3>Courses I’ve finished</h3>
+          <dl class="tools">
+            <div><dt>University of Pennsylvania</dt><dd>Aerial Robotics, Computational Motion Planning</dd></div>
+            <div><dt>DeepLearning.AI</dt><dd>Deep Learning, Machine Learning, TensorFlow Advanced Techniques, AI for Medical Diagnosis</dd></div>
+            <div><dt>University of Alberta</dt><dd>Fundamentals of Reinforcement Learning</dd></div>
+            <div><dt>NVIDIA</dt><dd>AI on Jetson Nano, Video AI at the Edge</dd></div>
+            <div><dt>Harvard</dt><dd>CS50, and CS50’s AI with Python</dd></div>
+          </dl>
+          <p><a href="https://www.linkedin.com/in/ahkam1998/details/certifications/">See all my certificates on LinkedIn</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="plain contact" id="contact" data-bar="light">
+    <h2>Have a hard problem in robotics or AI?</h2>
+    <p>I’ve been building robots since 2019, first at my own startup in Peshawar and now in Germany. Tell me what you’re working on.</p>
+    <p class="links">
+      <a class="primary" href="https://www.linkedin.com/in/ahkam1998/">Message me on LinkedIn</a>
+      <a href="https://github.com/ahmed-xeno">See my GitHub</a>
+    </p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
