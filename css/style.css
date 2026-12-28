@@ -89,7 +89,7 @@ h1 { font-size: clamp(3rem, 6.6vw, 7rem); letter-spacing: -.05em; line-height: .
 .jobs { grid-template-columns: 1fr 1fr; margin-top: clamp(2.5rem, 5vw, 5rem); }
 .jobs .panel { padding: clamp(1.4rem, 2.4vw, 2.6rem); }
 .jobs h3 { font-size: clamp(2.2rem, 4vw, 4.4rem); letter-spacing: -.045em; line-height: 1; }
-.jobs .role { margin-top: 1rem; text-wrap: balance; color: var(--signal); }
+.jobs .role { margin-top: 1rem; color: var(--signal); }
 .jobs .role + p { margin-top: clamp(2rem, 5vw, 5rem); max-width: 34rem; font-size: clamp(1.2rem, 1.5vw, 1.5rem); line-height: 1.4; text-wrap: pretty; }
 .beside { grid-template-columns: 1fr 1fr; margin-top: 2.2rem; padding: 0 clamp(0rem, 2.4vw, 2.6rem); gap: 1.6rem calc(var(--gap) + clamp(0rem, 4.8vw, 5.2rem)); }
 .beside h3 { font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.25; }
