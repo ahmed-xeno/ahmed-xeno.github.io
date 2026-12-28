@@ -108,7 +108,9 @@ h1 { font-size: clamp(3rem, 6.6vw, 7rem); letter-spacing: -.05em; line-height: .
 .farm-grid { grid-template-columns: 1fr 1fr; margin-top: clamp(2.5rem, 5vw, 5rem); }
 
 .ct-grid { grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-.ct-grid .label + h2 { margin-top: .8rem; }
+.ct-grid h3 { font-size: clamp(1.7rem, 2.5vw, 2.6rem); letter-spacing: -.03em; line-height: 1.12; }
+.ct-grid h3 + p { margin-top: 1rem; }
+.twin { margin: clamp(2.5rem, 4vw, 4rem) 0 clamp(3rem, 6vw, 6rem); }
 .turn { background: none; }
 .turn figcaption { padding-inline: 0; }
 .hand { display: block; width: 100%; aspect-ratio: 560/660; cursor: grab; touch-action: pan-y; background: url(../media/hand/00.webp) center/cover; }

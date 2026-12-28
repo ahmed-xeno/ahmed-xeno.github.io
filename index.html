@@ -29,7 +29,7 @@
         <a href="#mine">Mine drone</a>
         <a href="#gps">Flying without GPS</a>
         <a href="#furrow">Furrow farm</a>
-        <a href="#ct">CT scanner twin</a>
+        <a href="#twin">Digital twin</a>
         <a href="#skills">Skills</a>
       </nav>
       <button type="button" id="motion">Pause motion</button>
@@ -127,7 +127,10 @@
     <section class="sec" id="what">
       <div class="head">
         <p class="label">What I build now</p>
-        <h2>From an idea to a machine that finds its own way</h2>
+        <div>
+          <h2>From an idea to a machine that finds its own way</h2>
+          <p>The projects on this page are only a few of the many I’ve built.</p>
+        </div>
       </div>
       <dl class="skills">
         <div><dt>Hardware and electronics</dt><dd>Frames, motors, power, sensors, flight controllers and wiring, for drones, electric wheelchairs and ground robots.</dd></div>
@@ -194,18 +197,30 @@
       </div>
     </article>
 
-    <article class="sec light" id="ct">
+    <article class="sec light" id="twin">
+      <div class="head">
+        <p class="label">Digital twin</p>
+        <div>
+          <h2>The digital twin of a CT scanner</h2>
+          <p>I rebuilt a complete industrial CT scanner in software. You choose the machine, place the part, set the X-ray tube and run the scan, and every picture is computed on the graphics card.</p>
+          <p>So you can test a scan, its settings and its mistakes before anyone switches on a real machine.</p>
+          <p><a href="media/ct-film.mp4">Watch the full film with sound (1:49)</a></p>
+        </div>
+      </div>
+      <figure class="panel twin">
+        <video muted loop playsinline preload="none" poster="media/ct.jpg" src="media/ct.mp4" aria-label="The simulated CT scanner from outside, then open, with its X-ray tube and an engine on the turntable"></video>
+        <figcaption>Everything here is simulated. Engine model: <a href="https://www.artec3d.com">Artec Group</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC&nbsp;BY&nbsp;3.0</a>), turned upright and shown in aluminium.</figcaption>
+      </figure>
       <div class="grid ct-grid">
         <figure class="panel turn">
           <canvas class="hand" width="560" height="660" tabindex="0" role="slider" aria-label="Turn the robot hand" aria-valuemin="0" aria-valuemax="352" aria-valuenow="0"></canvas>
           <figcaption>Drag the hand to turn it. Hand design: <a href="https://github.com/pollen-robotics/AmazingHand">Pollen Robotics</a> (CC&nbsp;BY&nbsp;4.0), with motor insides and a crack added.</figcaption>
         </figure>
         <div>
-          <p class="label">CT scanner twin</p>
-          <h2>A CT scanner made of code</h2>
-          <p>No machine scanned this robot hand. I built a digital twin of an industrial CT scanner that computes each picture on the graphics card, with the tube’s spectrum, scatter and detector noise.</p>
-          <p>From 1,080 of these pictures it rebuilds the part in 3D. Its absorption values match the NIST tables to within 0.1&nbsp;%.</p>
-          <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7541563687564632066/">Read the post about the CT scanner</a></p>
+          <h3>A robot hand it scanned</h3>
+          <p>No real machine scanned this hand. The twin took 1,080 pictures of it, with the tube’s spectrum, scatter and detector noise, and rebuilt it in 3D.</p>
+          <p>Its absorption values match the NIST tables to within 0.1&nbsp;%.</p>
+          <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7541563687564632066/">Read the post about the hand</a></p>
         </div>
       </div>
     </article>
@@ -240,7 +255,7 @@
         </div>
       </div>
       <div class="head earlier">
-        <h3 class="label">Smaller projects</h3>
+        <h3 class="label">Smaller projects,<br>a few of many</h3>
         <ul class="works">
         <li><h3>Object detection from the air</h3><p>Finding objects in drone images, later live on a GoPro feed with YOLOv8.</p></li>
         <li><h3>Lung disease in X-ray images</h3><p>A classifier for chest X-rays, built with TensorFlow.</p></li>
