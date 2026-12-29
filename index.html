@@ -27,6 +27,7 @@
         <a href="#top">Live cave</a>
         <a href="#story">My story</a>
         <a href="#now">My work now</a>
+        <a href="#hardware">Hardware</a>
         <a href="#air">Drone vision</a>
         <a href="#mine">Mine drone</a>
         <a href="#gps">Flying without GPS</a>
@@ -165,15 +166,31 @@
       </dl>
     </section>
 
+    <section class="sec light" id="hardware">
+      <div class="grid bench">
+        <figure class="panel"><video style="aspect-ratio: 2/3" src="media/weld.mp4" poster="media/weld.jpg" muted loop playsinline preload="none" aria-label="Ahmed welds a metal frame; sparks fly."></video></figure>
+        <div>
+          <p class="label">Hardware</p>
+          <h2>You can’t call yourself an engineer if you can’t weld</h2>
+          <p>I build the hardware myself, from the metal to the electronics.</p>
+          <figure class="panel"><video style="aspect-ratio: 426/240" src="media/link.mp4" poster="media/link.jpg" muted loop playsinline preload="none" aria-label="A drone hovers behind a phone that shows the picture from its camera."></video><figcaption>A GoPro drone with a long-range video link. The phone shows the camera’s picture.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
     <article class="sec" id="air">
       <div class="grid air-grid">
         <figure class="panel"><video src="media/air.mp4" poster="media/air.jpg" muted loop playsinline preload="none" aria-label="Real drone footage over a sports field at dusk. Red boxes mark the people the AI finds."></video><figcaption>Real footage. The number shows how sure the AI is, from 0 to 1.</figcaption></figure>
         <div>
           <p class="label">Drone vision</p>
-          <h2>Finding people from the air</h2>
+          <h2>Teaching a drone to see</h2>
           <p>This is a real flight, filmed with a GoPro on a drone. The AI model YOLOv8 goes through the drone’s video and marks the people it finds, even when they are small and far away.</p>
           <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7473897820207341568/">Watch the whole flight on LinkedIn</a></p>
         </div>
+      </div>
+      <div class="views">
+        <figure class="panel" style="--r: 2.99"><video style="aspect-ratio: 1280/428" src="media/segments.mp4" poster="media/segments.jpg" muted loop playsinline preload="none" aria-label="Left, the scene coloured by the AI: grass, sky, trees and people. Right, the drone camera."></video><figcaption>Detectron2 gives every part of the picture a name: grass, sky, trees, person. Left the AI, right the camera.</figcaption></figure>
+        <figure class="panel" style="--r: 2"><video style="aspect-ratio: 2/1" src="media/depth.mp4" poster="media/depth.jpg" muted loop playsinline preload="none" aria-label="Drone footage of a car park with a coloured depth picture in the corner."></video><figcaption>MiDaS estimates distance with a single camera. Yellow is near, purple is far.</figcaption></figure>
       </div>
     </article>
 
@@ -260,6 +277,14 @@
           <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7541563687564632066/">Read the post about the hand</a></p>
         </div>
       </div>
+      <div class="grid cell-grid">
+        <div>
+          <h3>An inspection cell in Unreal Engine</h3>
+          <p>A camera looks at a metal part while it turns, and the screen shows what the AI thinks of it. I rendered it in Unreal Engine 5, with ray tracing.</p>
+          <p><a href="https://www.linkedin.com/posts/ahkam1998_ue5-robotics-ai-activity-7256342893232046080-1wFo">See the post about the render</a></p>
+        </div>
+        <figure class="panel"><video style="aspect-ratio: 16/9" src="media/cell.mp4" poster="media/cell.jpg" muted loop playsinline preload="none" aria-label="Rendered dark factory hall: a camera arm inspects a turning metal part in front of a large screen."></video></figure>
+      </div>
     </article>
 
     <section class="sec" id="skills">
@@ -274,8 +299,8 @@
             <div><dt>Electronics</dt><dd>Flight controllers (APM 2.8), sensors, motors and power, NVIDIA Jetson</dd></div>
             <div><dt>Hardware</dt><dd>SolidWorks, drones, electric wheelchairs, ground robots</dd></div>
             <div><dt>Robotics</dt><dd>ROS&nbsp;2, PX4, lidar odometry, path planning, model predictive control</dd></div>
-            <div><dt>AI</dt><dd>Custom AI agents, TensorFlow, Detectron2, YOLOv8</dd></div>
-            <div><dt>Simulation</dt><dd>NVIDIA Isaac Sim, CUDA, OptiX</dd></div>
+            <div><dt>AI</dt><dd>Custom AI agents, TensorFlow, Detectron2, YOLOv8, MiDaS</dd></div>
+            <div><dt>Simulation</dt><dd>NVIDIA Isaac Sim, Unreal Engine 5, CUDA, OptiX</dd></div>
             <div><dt>Languages</dt><dd>English (fluent), Urdu (native), Pashto (basic)</dd></div>
           </dl>
         </div>

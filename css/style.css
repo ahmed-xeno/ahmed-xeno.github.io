@@ -107,7 +107,13 @@ h1 { font-size: clamp(3rem, 6.6vw, 7rem); letter-spacing: -.05em; line-height: .
 .skills dt { font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.25; }
 .skills dd { max-width: 36rem; color: #c9d2da; }
 
-#air { padding-top: 0; scroll-margin-top: clamp(4.5rem, 7vw, 7rem); }
+.bench { grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.bench h2 { margin-top: .8rem; }
+.bench h2 + p { margin-top: 1.6rem; }
+.bench div > .panel { margin-top: clamp(2rem, 4vw, 4rem); max-width: 30rem; }
+
+.views { display: flex; gap: var(--gap); margin-top: clamp(2.5rem, 5vw, 5rem); }
+.views .panel { flex: calc(var(--r)) 1 0; min-width: 0; }
 .air-grid { grid-template-columns: 7fr 5fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; }
 .air-grid video { aspect-ratio: 2/1; }
 .air-grid h2 { margin-top: .8rem; }
@@ -132,7 +138,9 @@ h1 { font-size: clamp(3rem, 6.6vw, 7rem); letter-spacing: -.05em; line-height: .
 .farm-grid { grid-template-columns: 1fr 1fr; margin-top: clamp(2.5rem, 5vw, 5rem); }
 
 .ct-grid { grid-template-columns: 5fr 6fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-.ct-grid h3 { font-size: clamp(1.7rem, 2.5vw, 2.6rem); letter-spacing: -.03em; line-height: 1.12; }
+.cell-grid { grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; margin-top: clamp(3rem, 6vw, 6rem); }
+.cell-grid p { margin-top: 1rem; max-width: 36rem; text-wrap: pretty; }
+.ct-grid h3, .cell-grid h3 { font-size: clamp(1.7rem, 2.5vw, 2.6rem); letter-spacing: -.03em; line-height: 1.12; }
 .ct-grid h3 + p { margin-top: 1rem; }
 .twin { margin: clamp(2.5rem, 4vw, 4rem) 0 clamp(3rem, 6vw, 6rem); }
 .turn { background: none; }
@@ -183,7 +191,7 @@ h1 { font-size: clamp(3rem, 6.6vw, 7rem); letter-spacing: -.05em; line-height: .
   .console { height: calc(100svh - 3.5rem); }
 }
 @media (max-width: 760px) {
-  .head, .skills div, .air-grid, .mine-grid, .gps-grid, .farm-grid, .ct-grid, .jobs, .beside, .story > li, .columns, .works { grid-template-columns: minmax(0, 1fr); }
+  .head, .skills div, .bench, .air-grid, .cell-grid, .mine-grid, .gps-grid, .farm-grid, .ct-grid, .jobs, .beside, .story > li, .columns, .works { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: 14.2vw; }
   .who { top: 1rem; right: var(--edge); }
   .role { margin-top: .9rem; font-size: 1.25rem; }
@@ -195,7 +203,8 @@ h1 { font-size: clamp(3rem, 6.6vw, 7rem); letter-spacing: -.05em; line-height: .
   .report dl { grid-template-columns: repeat(4, auto); gap: .5rem; justify-content: space-between; }
   .report dt { font-size: .8rem; } .report dd { font-size: 1.05rem; }
   .note h3 { margin-bottom: .6rem; }
-  .story .row { flex-direction: column; }
+  .story .row, .views { flex-direction: column; }
+  .views .panel { flex: none; }
   .story .row .panel { flex: none; }
 }
 @media (max-height: 640px) and (min-width: 901px) { .tile.call { padding-bottom: .9rem; } .map { display: none; } .report dl { margin-top: .8rem; } .rail nav a { padding: .05rem 0; } }
