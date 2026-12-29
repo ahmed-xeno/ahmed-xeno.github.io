@@ -27,6 +27,7 @@
         <a href="#top">Live cave</a>
         <a href="#story">My story</a>
         <a href="#now">My work now</a>
+        <a href="#air">Drone vision</a>
         <a href="#mine">Mine drone</a>
         <a href="#gps">Flying without GPS</a>
         <a href="#furrow">Furrow farm</a>
@@ -164,6 +165,18 @@
       </dl>
     </section>
 
+    <article class="sec" id="air">
+      <div class="grid air-grid">
+        <figure class="panel"><video src="media/air.mp4" poster="media/air.jpg" muted loop playsinline preload="none" aria-label="Real drone footage over a sports field at dusk. Red boxes mark the people the AI finds."></video><figcaption>Real footage. The number shows how sure the AI is, from 0 to 1.</figcaption></figure>
+        <div>
+          <p class="label">Drone vision</p>
+          <h2>Finding people from the air</h2>
+          <p>This is a real flight, filmed with a GoPro on a drone. The AI model YOLOv8 goes through the drone’s video and marks the people it finds, even when they are small and far away.</p>
+          <p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7473897820207341568/">Watch the whole flight on LinkedIn</a></p>
+        </div>
+      </div>
+    </article>
+
     <article class="sec" id="mine">
       <figure class="panel full"><video src="media/mine.mp4" poster="media/mine.jpg" muted loop playsinline preload="none" aria-label="Simulation: a caged drone with red and white lights flies through a dark mine tunnel."></video></figure>
       <div class="head">
@@ -281,7 +294,7 @@
       <div class="head earlier">
         <h3 class="label">Smaller projects,<br>a few of many</h3>
         <ul class="works">
-        <li><h3>Object detection from the air</h3><p>Finding objects in drone images, later live on a GoPro feed with YOLOv8.</p></li>
+        <li><h3>Object detection from the air</h3><p>Finding objects in pictures taken by drones.</p></li>
         <li><h3>Lung disease in X-ray images</h3><p>A classifier for chest X-rays, built with TensorFlow.</p></li>
         <li><h3>Ten skin diseases</h3><p>An image classifier based on ResNet50.</p></li>
         <li><h3>Ball-potting robot</h3><p>Follows a line and pots balls with its own mechanism. A university project.</p></li>
