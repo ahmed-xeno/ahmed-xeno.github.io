@@ -38,6 +38,12 @@ const watch = new IntersectionObserver(entries => {
 document.querySelectorAll('video').forEach(v => watch.observe(v));
 onMotion(on => videos.forEach(v => on ? v.play().catch(() => {}) : v.pause()));
 
+/* The xis.ai film: silent until asked, silent again once it is off screen */
+const film = document.querySelector('#film'), sound = document.querySelector('#sound');
+function loud(on) { film.muted = !on; film.controls = on; sound.hidden = on; }
+sound.addEventListener('click', () => { loud(true); film.currentTime = 0; film.play().catch(() => loud(false)); film.focus(); });
+new IntersectionObserver(([e]) => { if (!e.isIntersecting && sound.hidden) loud(false); }).observe(film);
+
 /* The hand: 48 simulated X-rays, one every 7.5 degrees ---------------- */
 const hand = document.querySelector('.hand'), pen = hand.getContext('2d'), COUNT = 48;
 const frames = [];

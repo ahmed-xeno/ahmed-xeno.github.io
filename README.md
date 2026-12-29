@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript. No build step and no outside services.
 - `media/built/`: photos of real builds, from LinkedIn and the Xeno Robotics page.
 - `media/`: short clips from the projects, and 48 pictures of the hand (design by Pollen Robotics, CC BY 4.0, changed).
 - `media/ct.mp4`, `media/ct-film.mp4`: a loop and the full film of the CT scanner twin (engine model by Artec Group, CC BY 3.0, changed; the credit has to stay).
-- `media/xis.mp4`: the xis.ai electronics film (animation).
+- `media/xis-film.mp4`: the long xis.ai film with music (animation).
 - `fonts/`: Archivo, under the SIL Open Font License.
 
 To view it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
