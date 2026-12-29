@@ -14,6 +14,7 @@ Plain HTML, CSS and JavaScript. No build step and no outside services.
 - `media/xis-film.mp4`: the long xis.ai film with music (animation).
 - `media/air.mp4`: real drone footage with YOLOv8 detections, from the LinkedIn post, cut to 17 s.
 - `media/weld.mp4`, `link.mp4`, `segments.mp4`, `depth.mp4`, `cell.mp4`: clips from the LinkedIn posts, cut and without sound.
+- `media/sysmon.jpg`: screenshot from github.com/ahmed-xeno/glass-sysmon.
 - `fonts/`: Archivo, under the SIL Open Font License.
 
 To view it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
